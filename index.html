@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Listen to paired speech samples from DuraMark-Diff. Compare original and watermarked speech across four English TTS configurations and a Mandarin syllable-level experiment.">
+  <title>DuraMark-Diff | Audio Samples</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/samples.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8Q6 2.6 8 3.7L20 11Q21.6 12 20 13L8 20.3Q6 21.4 6 19.2Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7.5 5v14m9-14v14"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="listen" viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 1 1 18 0v5"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+ <symbol id="sequence" viewBox="0 0 24 24"><path d="M3 6h13M3 12h8m-8 6h6"/><path fill="currentColor" d="m15 12 6 4-6 4z"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+</svg>
+<a class="skip" href="#samples">Skip to audio</a>
+<header><nav class="wrap" aria-label="Page">
+ <a href="#top" class="brand"><svg aria-hidden="true" viewBox="0 0 38 32"><path stroke-width="3.4" d="M2 14v4m5.5-9v14M13 4v24m5.5-18v12M24 2v28m5.5-22v16M35 13v6"/></svg>DuraMark-Diff</a>
+ <a class="nav-link" href="#samples">Audio samples</a><a class="nav-link" href="#method">Method</a>
+ <a class="download" href="audio-samples.zip" download="DuraMark-Diff-Audio.zip"><svg aria-hidden="true"><use href="#download"/></svg> Download audio</a>
+</nav></header>
+<main>
+ <section class="hero" aria-labelledby="paper">
+  <div class="wrap">
+   <h1 id="paper"><span>DuraMark-Diff:</span> Informed Watermarking of<br> Synthesized Speech Using Duration Differences</h1>
+   <p class="authors">Xitong&nbsp;Zhai<sup>1</sup>, Zhenwei&nbsp;Mou<sup>1</sup>, Liping&nbsp;Chen<sup>1</sup>, Chenyang&nbsp;Guo<sup>1</sup>, Kong&nbsp;Aik&nbsp;Lee<sup>2</sup>, Zhenhua&nbsp;Ling<sup>1</sup>, Xin&nbsp;Fang<sup>1</sup>, Haizhou&nbsp;Li<sup>3</sup></p>
+   <p class="affiliations"><span><sup>1</sup> University of Science and Technology of China</span><span><sup>2</sup> The Hong Kong Polytechnic University</span><span><sup>3</sup> The Chinese University of Hong Kong</span></p>
+  </div>
+ </section>
+ <div class="wrap">
+  <section id="samples">
+   <div class="section-title"><h2>Audio samples</h2><span class="tip"><svg aria-hidden="true"><use href="#listen"/></svg>Headphones recommended</span></div>
+   <div class="tabs" role="tablist" aria-label="Speech comparisons"></div>
+   <div id="comparison" role="tabpanel"></div>
+   <p role="alert" id="error"></p>
+   <noscript>Enable JavaScript to compare clips or download the WAV files above.</noscript>
+   <details><summary>How were these samples selected?</summary>
+    <p>The first four tabs compare phoneme-level watermarking across single-speaker and multi-speaker FastSpeech 2, NaturalSpeech 2 and ELLA-V. The Mandarin tab compares syllable-level methods. The last tab presents baseline methods applied to natural speech.</p>
+    <p>Each tab presents the three highest-ranked sets by mean UTMOSv2 across all versions of the same sentence. UTMOSv2 estimates perceived naturalness. These curated examples illustrate individual utterances and do not represent average performance.</p>
+    <p>For each English comparison, we started with 100 utterances from the audio quality retest. We kept sets with zero word errors in every version after transcript normalization. For Mandarin, we ranked all 500 AISHELL-3 test utterances by the mean score of the reference, DuraMark and DuraMark-Diff versions.</p>
+    <p>The WAV files preserve the original sample rates. The players show each clip on its own time scale.</p>
+   </details>
+  </section>
+  <section id="method">
+   <h2>Method</h2>
+   <p>DuraMark-Diff embeds a message by lengthening or shortening individual speech units during synthesis. To check for the watermark, the detector aligns the test recording and an unwatermarked reference to the same transcript. It then compares their duration differences with the expected message.</p>
+   <figure><a href="assets/method.png" target="_blank" rel="noopener"><img src="assets/method.png" loading="lazy" width="2064" height="1276" alt="Figure 1. During synthesis the duration editor changes frame counts. During detection forced alignment yields paired durations for correlation with the message."></a>
+   <figcaption>Figure 1. Watermark embedding and detection in DuraMark-Diff.</figcaption></figure>
+  </section>
+ </div>
+</main>
+<footer class="wrap"><span>DuraMark-Diff</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
